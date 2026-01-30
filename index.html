@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Academic Writing: 15-25 Line Discourse Lab</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #64748b;
+            --connector: #2563eb;
+            --hedging: #d97706;
+            --qualifier: #7c3aed;
+            --paper-line: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif; /* Traditional academic feel */
+            background-color: #f8fafc;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        h1 { font-size: 2.2rem; margin: 0; color: var(--primary); }
+        .sub { font-family: sans-serif; color: var(--secondary); font-size: 1rem; margin-top: 5px; }
+
+        .app-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+        }
+
+        .sidebar {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            font-family: sans-serif;
+        }
+
+        .control-group { margin-bottom: 25px; }
+        label { display: block; font-weight: bold; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 10px; color: #475569; }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .toggle-box {
+            display: flex;
+            background: #cbd5e1;
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        .tgl-btn {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .tgl-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .writing-paper {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 50px;
+            min-height: 700px;
+            position: relative;
+            /* Rule line effect */
+            background-image: linear-gradient(var(--paper-line) 1px, transparent 1px);
+            background-size: 100% 1.8rem;
+            line-height: 1.8rem;
+        }
+
+        .title-display {
+            font-family: sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        .highlight {
+            font-weight: 700;
+        }
+        .connector { color: var(--connector); text-decoration: underline; }
+        .hedging { color: var(--hedging); font-style: italic; }
+        .qualifier { color: var(--qualifier); border-bottom: 2px solid var(--qualifier); }
+
+        .legend {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 15px;
+        }
+
+        .legend-item { display: flex; align-items: center; margin-bottom: 8px; }
+        .swatch { width: 14px; height: 14px; margin-right: 10px; border-radius: 2px; }
+
+        .insight-card {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff;
+            border: 1px dashed var(--primary);
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        @media (max-width: 900px) {
+            .app-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Senior Academic Discourse Lab</h1>
+        <p class="sub">Advanced Paragraph Structure: Length, Nuance, and Logical Flow</p>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="control-group">
+                <label>Contemporary Topic Selection</label>
+                <select id="topicSelector" onchange="render()"></select>
+            </div>
+
+            <div class="control-group">
+                <label>Rhetorical Mode</label>
+                <div class="toggle-box">
+                    <button class="tgl-btn active" id="btnExpo" onclick="setMode('expo')">Expository</button>
+                    <button class="tgl-btn" id="btnArgu" onclick="setMode('argu')">Argumentative</button>
+                </div>
+            </div>
+
+            <div class="insight-card" id="insightBox"></div>
+
+            <div class="legend">
+                <label>Syntax Marking</label>
+                <div class="legend-item"><div class="swatch" style="background:var(--connector)"></div> Connector</div>
+                <div class="legend-item"><div class="swatch" style="background:var(--hedging)"></div> Hedging Language</div>
+                <div class="legend-item"><div class="swatch" style="background:var(--qualifier)"></div> Scope Qualifier</div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div class="writing-paper">
+                <div id="titleArea" class="title-display"></div>
+                <div id="contentArea"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+    const exercises = [
+        {
+            topic: "Deepfake Technology & Truth",
+            expo: {
+                title: "The Synthetic Realism of Generative Adversarial Networks",
+                text: `<span class="highlight connector">To understand the mechanics of deepfakes, one must first</span> analyze the function of Generative Adversarial Networks, or GANs. <span class="highlight connector">In this technical framework</span>, two neural networks—the generator and the discriminator—contest with each other in a zero-sum game. <span class="highlight qualifier">Essentially</span>, the generator creates a synthetic image while the discriminator attempts to identify if it is fraudulent. <span class="highlight connector">Subsequently</span>, through millions of iterations, the generator learns to produce imagery that is <span class="highlight qualifier">virtually</span> indistinguishable from authentic footage. <span class="highlight hedging">It appears that</span> this process is <span class="highlight qualifier">largely</span> dependent on the volume of source data available; <span class="highlight connector">consequently</span>, public figures with vast amounts of video data are the most common subjects of this technology. <span class="highlight qualifier">Most</span> current systems utilize facial mapping and 'landmark' detection to align synthetic expressions with high precision. <span class="highlight connector">Furthermore</span>, the audio component is <span class="highlight qualifier">frequently</span> synthesized using similar deep-learning techniques to replicate vocal timber and cadence. <span class="highlight hedging">Evidence suggests</span> that the software is <span class="highlight qualifier">steadily</span> becoming more accessible to non-experts through user-friendly interfaces. <span class="highlight connector">As a result</span>, the barriers to entry for creating high-fidelity synthetic media are lowering, which <span class="highlight hedging">tends to</span> accelerate the proliferation of such content across digital platforms. <span class="highlight connector">Ultimately</span>, the technology functions as a neutral tool of computational mathematics, capable of both creative cinematic applications and deceptive manipulations depending <span class="highlight qualifier">entirely</span> on the intent of the human operator.`,
+                insight: "Expository focus: Uses a <strong>process-oriented structure</strong> to explain 'how' GANs work without taking a moral stance."
+            },
+            argu: {
+                title: "The Existential Threat of Post-Truth Information Ecosystems",
+                text: `<span class="highlight connector">While the creative potential of deepfakes is undeniable,</span> their integration into the digital landscape <span class="highlight hedging">could be posited as</span> a fundamental threat to the stability of democratic institutions. <span class="highlight connector">Notwithstanding</span> the claims that technology is neutral, <span class="highlight hedging">it is increasingly probable that</span> the erosion of visual evidence will lead to a 'liar's dividend,' where individuals can dismiss true events as synthetic fabrications. <span class="highlight connector">Indeed</span>, when the citizenry can no longer rely on the eyes and ears to confirm reality, the social contract <span class="highlight hedging">appears to</span> dissolve into a state of permanent skepticism. <span class="highlight connector">Conversely</span>, proponents of the technology argue for its use in historical education and entertainment; <span class="highlight connector">however</span>, <span class="highlight qualifier">most</span> legal experts suggest that the harm to personal reputation and national security <span class="highlight qualifier">far</span> outweighs these marginal benefits. <span class="highlight connector">Moreover</span>, the speed at which misinformation spreads <span class="highlight hedging">suggests that</span> regulatory frameworks are <span class="highlight qualifier">woefully</span> inadequate for the current pace of innovation. <span class="highlight qualifier">Virtually all</span> historical precedents of propaganda pale in comparison to the persuasive power of a high-fidelity deepfake. <span class="highlight connector">Therefore</span>, we must transition from a reactive policy to a proactive legislative stance that mandates watermarking on <span class="highlight qualifier">all</span> generative content. <span class="highlight hedging">It stands to reason that</span> without such intervention, the concept of objective truth <span class="highlight qualifier">will likely</span> become an obsolete relic of the pre-digital age. <span class="highlight connector">In sum</span>, the defense of reality is no longer a philosophical exercise but a political necessity.`,
+                insight: "Argumentative focus: Employs <strong>concessive connectors</strong> and <strong>urgent qualifiers</strong> to advocate for legislative change."
+            }
+        },
+        {
+            topic: "The Four-Day Work Week",
+            expo: {
+                title: "Statistical Outcomes of Compressed Work Schedules",
+                text: `<span class="highlight connector">In the current discourse on labor economics,</span> the four-day work week is defined as a 100-80-100 model: 100% pay for 80% time in exchange for 100% productivity. <span class="highlight connector">Specifically</span>, large-scale pilot programs in Iceland and the United Kingdom have provided a wealth of empirical data regarding this transition. <span class="highlight connector">To begin with</span>, researchers measured key performance indicators (KPIs) across diverse sectors including finance, healthcare, and technology. <span class="highlight qualifier">Typically</span>, these studies reveal that absenteeism decreases <span class="highlight qualifier">significantly</span> when employees are granted an additional day for recuperation. <span class="highlight connector">Additionally</span>, the data <span class="highlight hedging">indicates that</span> levels of occupational burnout dropped by <span class="highlight qualifier">nearly</span> 70% during the trial periods. <span class="highlight connector">Furthermore</span>, many firms reported that productivity remained stable or <span class="highlight qualifier">slightly</span> increased, <span class="highlight hedging">appearing to</span> contradict the traditional assumption that longer hours equate to higher output. <span class="highlight qualifier">Most</span> participants cited improved work-life balance as the primary driver of their increased focus. <span class="highlight connector">Consequently</span>, the logistical implementation often involves 'asynchronous' communication styles to eliminate redundant meetings. <span class="highlight hedging">It has been observed that</span> the environmental impact is also measurable, as commuting is reduced by 20% across the workforce. <span class="highlight connector">Ultimately</span>, the model represents a shift from a time-based to an outcome-based evaluation of labor, which <span class="highlight hedging">tends to</span> align with the demands of the modern knowledge economy.`,
+                insight: "Expository focus: Uses <strong>data-centric hedging</strong> ('indicates that', 'has been observed') to present findings objectively."
+            },
+            argu: {
+                title: "Dismantling the Cult of Overwork: The Case for a Restructured Week",
+                text: `<span class="highlight connector">Despite the deeply entrenched cultural attachment to the five-day week,</span> the current labor model <span class="highlight hedging">is arguably</span> a relic of the industrial era that no longer serves the needs of a digital society. <span class="highlight connector">While</span> critics claim that a shorter week would lead to economic decline, <span class="highlight hedging">there is compelling evidence that</span> 'presenteeism'—the act of being at work without being productive—costs corporations <span class="highlight qualifier">far more</span> than a reduced schedule would. <span class="highlight connector">Indeed</span>, the human brain is <span class="highlight qualifier">simply</span> not designed for forty hours of sustained cognitive intensity. <span class="highlight connector">On the contrary</span>, the additional day of rest <span class="highlight hedging">could be seen as</span> an investment in long-term human capital rather than a loss of labor time. <span class="highlight connector">Furthermore</span>, the gender pay gap <span class="highlight hedging">could potentially</span> be narrowed by this shift, as the model <span class="highlight qualifier">frequently</span> allows for a more equitable distribution of domestic labor. <span class="highlight connector">However</span>, we must acknowledge that for this to succeed, it must be a <span class="highlight qualifier">universal</span> standard rather than a luxury for the elite. <span class="highlight hedging">It would be a mistake to assume</span> that we can continue to prioritize growth over well-being in a world facing a mental health crisis. <span class="highlight qualifier">Many</span> economists <span class="highlight hedging">suggest that</span> a healthier workforce is a more resilient one. <span class="highlight connector">Therefore</span>, the transition to a four-day week is not <span class="highlight qualifier">merely</span> a perk; it is a <span class="highlight qualifier">vital</span> evolution of the social contract. <span class="highlight connector">In the final analysis</span>, we must ask ourselves whether we live to work or work to live.`,
+                insight: "Argumentative focus: Challenges <strong>societal norms</strong> using <strong>evaluative connectors</strong> and strong moral appeals."
+            }
+        },
+        {
+            topic: "Lunar Resource Extraction",
+            expo: {
+                title: "Logistics of Lunar Mining and Helium-3 Recovery",
+                text: `<span class="highlight connector">The logistical framework for lunar colonization is increasingly focused on</span> the concept of 'in-situ resource utilization' (ISRU). <span class="highlight connector">Specifically</span>, the lunar regolith contains various minerals, but the most significant interest lies in Helium-3, an isotope <span class="highlight qualifier">potentially</span> capable of powering future fusion reactors. <span class="highlight connector">To achieve extraction</span>, automated rovers must first harvest the top layer of soil and heat it to approximately 700 degrees Celsius to release trapped gases. <span class="highlight qualifier">Typically</span>, these gases are then processed and stored in specialized containers for transport or local use. <span class="highlight connector">In addition to</span> Helium-3, the lunar south pole <span class="highlight hedging">appears to</span> contain vast quantities of water ice within permanently shadowed craters. <span class="highlight connector">Consequently</span>, this ice could be electrolyzed to produce oxygen for breathing and hydrogen for rocket fuel. <span class="highlight qualifier">Most</span> current mission profiles from agencies like NASA and the ESA prioritize the establishment of a 'Lunar Gateway' station to coordinate these activities. <span class="highlight hedging">Research suggests that</span> the gravity of the moon, which is <span class="highlight qualifier">roughly</span> one-sixth that of Earth, <span class="highlight qualifier">significantly</span> reduces the energy required for launching heavy payloads into deep space. <span class="highlight connector">Furthermore</span>, the absence of an atmosphere allows for the continuous operation of solar arrays. <span class="highlight connector">Thus</span>, the technical progression involves a sequence of robotic prospecting followed by the construction of modular habitats and processing facilities.`,
+                insight: "Expository focus: Uses <strong>sequential logic</strong> to explain a complex engineering sequence."
+            },
+            argu: {
+                title: "The Perils of Galactic Imperialism: Why the Moon Must Remain Untouched",
+                text: `<span class="highlight connector">Although the prospect of lunar mining is framed as a leap for mankind,</span> it <span class="highlight hedging">may actually represent</span> the extension of destructive terrestrial habits into the cosmos. <span class="highlight connector">While</span> proponents argue that we need lunar resources to save Earth, <span class="highlight hedging">it is highly likely that</span> space extraction will only benefit a handful of trillion-dollar corporations and wealthy nations. <span class="highlight connector">Indeed</span>, the current lack of a robust international 'space law' <span class="highlight hedging">suggests that</span> the moon could become the site of a new, dangerous colonial land grab. <span class="highlight connector">Conversely</span>, we have seen the devastating ecological effects of mining on our own planet; <span class="highlight connector">nonetheless</span>, <span class="highlight qualifier">many</span> are eager to repeat these mistakes on a pristine celestial body. <span class="highlight qualifier">To some extent</span>, the moon is a cultural and scientific heritage for <span class="highlight qualifier">all</span> of humanity, not a resource to be liquidated for profit. <span class="highlight connector">Moreover</span>, the militarization of lunar outposts <span class="highlight hedging">appears to be</span> a <span class="highlight qualifier">distinct</span> possibility if nations compete for the same ice-rich craters. <span class="highlight hedging">It would be far more prudent</span> to establish the moon as a global sanctuary, similar to Antarctica, before the first drill hits the surface. <span class="highlight connector">Therefore</span>, we must demand a moratorium on commercial extraction until a <span class="highlight qualifier">truly</span> equitable governance model is enacted. <span class="highlight connector">In short</span>, our survival as a species <span class="highlight hedging">depends on</span> our ability to move beyond the exploitative mindset of the past.`,
+                insight: "Argumentative focus: Employs <strong>precautionary hedging</strong> ('highly likely', 'appears to be') to highlight future risks."
+            }
+        },
+        {
+            topic: "E-Sports and Olympic Recognition",
+            expo: {
+                title: "The Institutional Growth of Professional Competitive Gaming",
+                text: `<span class="highlight connector">In the last decade, the infrastructure of e-sports has evolved to</span> mirror that of traditional professional athletics. <span class="highlight connector">Specifically</span>, the industry now includes specialized coaching, data analytics, and rigorous physical training regimens designed to enhance reaction times. <span class="highlight connector">Furthermore</span>, global viewership for events like the 'League of Legends' World Championship <span class="highlight qualifier">frequently</span> exceeds that of major traditional sports finals. <span class="highlight qualifier">Typically</span>, players are required to maintain high levels of 'Actions Per Minute' (APM), which <span class="highlight hedging">indicates</span> a degree of fine motor skill and cognitive processing that is <span class="highlight qualifier">virtually</span> unparalleled in other fields. <span class="highlight connector">Additionally</span>, the commercial revenue generated by e-sports is <span class="highlight qualifier">largely</span> driven by digital sponsorships and media rights. <span class="highlight hedging">It has been noted that</span> the International Olympic Committee (IOC) has <span class="highlight qualifier">recently</span> introduced the 'Olympic Esports Series' to explore the integration of gaming into the movement. <span class="highlight connector">Consequently</span>, there is a growing body of research into the physiological demands placed on players, including heart rate variability and cortisol levels during high-stakes play. <span class="highlight connector">As a result</span>, many universities <span class="highlight qualifier">now</span> offer scholarships for elite gamers, <span class="highlight qualifier">essentially</span> validating e-sports as a legitimate career path. <span class="highlight connector">Ultimately</span>, the phenomenon represents a convergence of technology, entertainment, and competitive human spirit in a purely digital arena.`,
+                insight: "Expository focus: Discusses <strong>institutionalization</strong> and commercial trends without debating the definition of 'sport'."
+            },
+            argu: {
+                title: "The Dilution of Excellence: Why Video Games are Not Sports",
+                text: `<span class="highlight connector">While e-sports require undeniable skill and focus,</span> the attempt to classify them as Olympic 'sports' <span class="highlight hedging">appears to</span> ignore the fundamental physical essence of the athletic tradition. <span class="highlight connector">Notwithstanding</span> the massive popularity of gaming, <span class="highlight hedging">one could argue that</span> the term 'sport' must retain its connection to physical exertion and bodily mastery in the real world. <span class="highlight connector">Indeed</span>, the Olympics were founded to celebrate human physical potential, whereas e-sports <span class="highlight qualifier">primarily</span> celebrate the mastery of a proprietary software interface. <span class="highlight connector">Conversely</span>, proponents argue that chess is recognized as a sport; <span class="highlight connector">however</span>, <span class="highlight qualifier">most</span> traditionalists believe that expanding the definition to include gaming <span class="highlight qualifier">merely</span> serves the commercial interests of the IOC. <span class="highlight connector">Moreover</span>, the ephemeral nature of video games—where the 'rules' and 'field' are owned by a private corporation—<span class="highlight hedging">suggests a lack of</span> the permanence required for an Olympic discipline. <span class="highlight qualifier">Few</span> can deny that gaming is a legitimate form of competition, yet it <span class="highlight hedging">tends to</span> belong in its own category rather than being shoehorned into a physical movement. <span class="highlight connector">Therefore</span>, we should protect the integrity of the Games by maintaining the distinction between 'athleticism' and 'digital proficiency.' <span class="highlight hedging">It stands to reason that</span> a medal for sprinting should not be equated with a medal for a digital simulation. <span class="highlight connector">In conclusion</span>, e-sports are a modern marvel, but they are not, and <span class="highlight qualifier">likely</span> never will be, a sport.`,
+                insight: "Argumentative focus: Uses <strong>definitional hedging</strong> and <strong>contrasting connectors</strong> to maintain a strict categorical boundary."
+            }
+        },
+        {
+            topic: "Fast Fashion & Waste",
+            expo: {
+                title: "Linear Production Models in the Apparel Industry",
+                text: `<span class="highlight connector">The fast fashion industry operates on a high-volume, low-margin business model</span> that prioritizes rapid turnover from design to retail. <span class="highlight connector">Specifically</span>, the production cycle <span class="highlight qualifier">often</span> takes as little as two weeks, allowing brands to respond to viral trends in real-time. <span class="highlight qualifier">Generally</span>, this process relies on the use of synthetic fibers like polyester, which is <span class="highlight qualifier">essentially</span> a form of plastic derived from petroleum. <span class="highlight connector">In addition</span>, the supply chain is <span class="highlight qualifier">frequently</span> fragmented across multiple countries with low labor costs. <span class="highlight hedging">It is estimated that</span> the industry produces 100 billion garments annually, a number that has <span class="highlight qualifier">nearly</span> doubled since the year 2000. <span class="highlight connector">Consequently</span>, a <span class="highlight qualifier">significant</span> portion of these clothes ends up in landfills within a year of production. <span class="highlight hedging">Data shows that</span> textile dyeing is the second largest polluter of water globally, <span class="highlight qualifier">often</span> releasing toxic chemicals into local ecosystems. <span class="highlight connector">Furthermore</span>, the 'disposability' of these garments is a key feature of the model, as the low quality <span class="highlight hedging">tends to</span> discourage repair or long-term wear. <span class="highlight connector">Thus</span>, the technical journey of a fast fashion garment involves resource extraction, chemically intensive manufacturing, and a short consumer life, culminating in a complex waste management challenge. <span class="highlight connector">Ultimately</span>, the system is a textbook example of a linear economy, where 'take-make-waste' is the foundational principle.`,
+                insight: "Expository focus: Uses <strong>neutral quantifiers</strong> ('estimated', 'significant') to describe a systemic crisis."
+            },
+            argu: {
+                title: "The Ethical Bankruptcy of Discardable Culture",
+                text: `<span class="highlight connector">Although fast fashion makes high-end aesthetics accessible to the masses,</span> it <span class="highlight hedging">is arguably</span> the most ecologically and ethically bankrupt sector of the modern economy. <span class="highlight connector">While</span> consumers enjoy low prices, <span class="highlight hedging">it is often forgotten that</span> these savings are subsidized by systemic labor exploitation and environmental degradation in the Global South. <span class="highlight connector">Indeed</span>, the convenience of a five-dollar t-shirt <span class="highlight hedging">suggests a complete</span> disconnect from the human and planetary cost of production. <span class="highlight connector">On the other hand</span>, brands claim they are merely meeting consumer demand; <span class="highlight connector">nonetheless</span>, <span class="highlight qualifier">many</span> critics point out that this demand is artificially manufactured through aggressive algorithmic marketing. <span class="highlight qualifier">Virtually all</span> attempts at 'greenwashing' by these corporations <span class="highlight hedging">appear to be</span> shallow marketing tactics rather than genuine structural changes. <span class="highlight connector">Moreover</span>, we can no longer afford to treat clothing as a disposable commodity in an era of climate collapse. <span class="highlight connector">Therefore</span>, we must transition toward a 'circular' economy that mandates extended producer responsibility. <span class="highlight hedging">It would seem that</span> without a radical shift in consumer consciousness and strict government regulation, the industry <span class="highlight qualifier">will continue</span> to prioritize short-term profit over the future of the biosphere. <span class="highlight connector">In sum</span>, the true price of fast fashion is <span class="highlight qualifier">simply</span> too high to pay.`,
+                insight: "Argumentative focus: Uses <strong>strong moral qualifiers</strong> and <strong>causal connectors</strong> to drive home a sense of urgency."
+            }
+        }
+    ];
+
+    let currentMode = 'expo';
+
+    function init() {
+        const sel = document.getElementById('topicSelector');
+        exercises.forEach((ex, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = ex.topic;
+            sel.appendChild(opt);
+        });
+        render();
+    }
+
+    function setMode(m) {
+        currentMode = m;
+        document.getElementById('btnExpo').classList.toggle('active', m === 'expo');
+        document.getElementById('btnArgu').classList.toggle('active', m === 'argu');
+        render();
+    }
+
+    function render() {
+        const idx = document.getElementById('topicSelector').value;
+        const data = exercises[idx][currentMode];
+        
+        document.getElementById('titleArea').textContent = data.title;
+        document.getElementById('contentArea').innerHTML = `<p>${data.text}</p>`;
+        document.getElementById('insightBox').innerHTML = `<strong>Language Tip:</strong> ${data.insight}`;
+    }
+
+    init();
+</script>
+
+</body>
+</html>
